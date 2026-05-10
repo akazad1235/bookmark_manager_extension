@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Date Wise Bookmarks</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="app">
+    <div class="app-header">
+      <div>
+        <h2>URL Visit / Watch Later</h2>
+        <p class="subtitle">Save links by date and category</p>
+      </div>
+    </div>
+
+    <div class="top-tabs">
+      <button id="addPageBtn" class="active" type="button">
+        <span class="tab-icon">⌂</span>
+        Main
+      </button>
+
+      <button id="listPageBtn" type="button">
+        <span class="tab-icon">☰</span>
+        Saved List
+      </button>
+    </div>
+
+    <!-- TAB 1: Main page -->
+    <div id="addPage" class="page active">
+      <div class="section">
+        <div class="section-header">
+          <h3>Add URL</h3>
+        </div>
+
+        <input type="text" id="titleInput" placeholder="Title optional">
+        <input type="url" id="urlInput" placeholder="Enter URL manually, example: google.com">
+
+        <div class="flex-row">
+          <input type="date" id="dateInput">
+
+          <select id="categoryInput">
+            <option value="Work">Work</option>
+            <option value="Study">Study</option>
+            <option value="Personal">Personal</option>
+            <option value="Watch Later">Watch Later</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="flex-row">
+          <button id="saveManual" type="button">
+            <span class="btn-icon">🔗</span>
+            Save URL
+          </button>
+
+          <button id="saveCurrent" class="secondary" type="button">
+            <span class="btn-icon">🌐</span>
+            Save Tab
+          </button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h3>Search / Filter</h3>
+
+          <button id="clearFilters" class="gray compact-btn" type="button" title="Clear filters">
+            <span class="btn-icon">⌫</span>
+            Clear
+          </button>
+        </div>
+
+        <input type="text" id="searchInput" placeholder="Search title, URL, or category">
+
+        <div class="flex-row">
+          <input type="date" id="filterDate">
+
+          <select id="filterCategory">
+            <option value="">All Categories</option>
+            <option value="Work">Work</option>
+            <option value="Study">Study</option>
+            <option value="Personal">Personal</option>
+            <option value="Watch Later">Watch Later</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <select id="sortInput" title="Sort saved URLs">
+          <option value="visitDateDesc">Sort: Visit Date Newest</option>
+          <option value="visitDateAsc">Sort: Visit Date Oldest</option>
+          <option value="savedNewest">Sort: Recently Saved</option>
+          <option value="savedOldest">Sort: Oldest Saved</option>
+          <option value="titleAsc">Sort: Title A-Z</option>
+          <option value="urlAsc">Sort: URL A-Z</option>
+        </select>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h3>Saved URLs</h3>
+
+          <button id="exportBtn" class="warning compact-btn" type="button" title="Export bookmarks">
+            <span class="btn-icon">⬇</span>
+            Export
+          </button>
+        </div>
+
+        <div id="bookmarkCount" class="count"></div>
+        <div id="bookmarkList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Saved list page -->
+    <div id="listPage" class="page">
+      <div class="section">
+        <div class="section-header">
+          <h3>Search / Filter</h3>
+
+          <button id="clearFilters2" class="gray compact-btn" type="button" title="Clear filters">
+            <span class="btn-icon">⌫</span>
+            Clear
+          </button>
+        </div>
+
+        <input type="text" id="searchInput2" placeholder="Search title, URL, or category">
+
+        <div class="flex-row">
+          <input type="date" id="filterDate2">
+
+          <select id="filterCategory2">
+            <option value="">All Categories</option>
+            <option value="Work">Work</option>
+            <option value="Study">Study</option>
+            <option value="Personal">Personal</option>
+            <option value="Watch Later">Watch Later</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <select id="sortInput2" title="Sort saved URLs">
+          <option value="visitDateDesc">Sort: Visit Date Newest</option>
+          <option value="visitDateAsc">Sort: Visit Date Oldest</option>
+          <option value="savedNewest">Sort: Recently Saved</option>
+          <option value="savedOldest">Sort: Oldest Saved</option>
+          <option value="titleAsc">Sort: Title A-Z</option>
+          <option value="urlAsc">Sort: URL A-Z</option>
+        </select>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h3>Saved URLs</h3>
+
+          <button id="exportBtn2" class="warning compact-btn" type="button" title="Export bookmarks">
+            <span class="btn-icon">⬇</span>
+            Export
+          </button>
+        </div>
+
+        <div id="bookmarkCount2" class="count"></div>
+        <div id="bookmarkList2"></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Developed by
+      <a href="https://itechsolve.com" target="_blank">iTechSolve</a>
+      ·
+      <a href="https://itechsolve.com/products" target="_blank">More tools</a>
+    </div>
+  </div>
+
+  <!-- Toast message -->
+  <div id="toast" class="toast" style="display:none;"></div>
+
+  <!-- Confirm modal -->
+  <div id="confirmModal" class="modal-overlay">
+    <div class="modal-box">
+      <h3 id="confirmTitle">Confirm</h3>
+      <p id="confirmMessage"></p>
+
+      <div class="modal-actions">
+        <button id="confirmCancel" class="gray" type="button">Cancel</button>
+        <button id="confirmOk" class="danger" type="button">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit modal -->
+  <div id="editModal" class="modal-overlay">
+    <div class="modal-box">
+      <h3>Edit Bookmark</h3>
+
+      <input type="text" id="editTitleInput" placeholder="Title">
+      <input type="url" id="editUrlInput" placeholder="URL">
+      <input type="date" id="editDateInput">
+
+      <select id="editCategoryInput">
+        <option value="Work">Work</option>
+        <option value="Study">Study</option>
+        <option value="Personal">Personal</option>
+        <option value="Watch Later">Watch Later</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <div class="modal-actions">
+        <button id="editCancel" class="gray" type="button">Cancel</button>
+        <button id="editSave" class="secondary" type="button">Update</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
